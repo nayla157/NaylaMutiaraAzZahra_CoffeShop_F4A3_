@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moonbrew Café</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+body{
+    background:#f7f3ef;
+    color:#333;
+}
+
+/* HEADER */
+header{
+    background:#3e2723;
+    color:#fff;
+    padding:18px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+header h1{
+    font-family:'Cinzel', serif;
+    font-size:42px;
+    letter-spacing:2px;
+}
+nav a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:25px;
+    font-size:20px;
+}
+
+/* HERO */
+.hero{
+    min-height:80vh;
+    background:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+    url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=80') center/cover;
+    display:flex;
+    align-items:center;
+    padding:0 8%;
+    color:#fff;
+}
+.hero h1{
+    font-family:'Cinzel', serif;
+    font-size:60px;
+    letter-spacing:2px;
+}
+.hero p{
+    margin:15px 0;
+    font-size:20px;
+}
+
+/* BUTTON */
+.btn{
+    background:#8d6e63;
+    color:#fff;
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+}
+.btn:hover{
+    background:#6d4c41;
+    transform:scale(1.05);
+}
+
+/* SECTION */
+section{
+    padding:70px 8%;
+}
+h2{
+    text-align:center;
+    margin-bottom:35px;
+    font-size:35px;
+}
+
+/* MENU */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+.card{
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    padding:18px;
+    text-align:center;
+}
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:15px;
+}
+.card h3{
+    margin-top:15px;
+    font-size:28px;
+}
+.card small{
+    display:block;
+    font-size:15px;
+    color:#8d6e63;
+    margin:6px 0;
+    font-weight:600;
+}
+.card p{
+    font-size:14px;
+    color:#666;
+    line-height:1.5;
+    margin:8px 0;
+    min-height:45px;
+}
+.price{
+    color:#6d4c41;
+    font-weight:700;
+    font-size:20px;
+    margin:10px 0;
+}
+
+/* CART */
+#cart{
+    min-height:100vh;
+    padding:100px 8%;
+    background:
+    linear-gradient(rgba(62,39,35,0.75), rgba(62,39,35,0.75)),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80');
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+#cart h2{
+    color:#fff;
+    font-size:55px;
+}
+.cart-box{
+    background:rgba(255,255,255,0.95);
+    border-radius:30px;
+    padding:40px;
+    max-width:900px;
+    margin:auto;
+}
+#cartItems li{
+    list-style:none;
+    background:#fff;
+    padding:18px 20px;
+    border-radius:15px;
+    margin:15px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+/* MODAL */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.5);
+    z-index:9999;
+}
+.modal-content{
+    background:#fff;
+    width:400px;
+    padding:25px;
+    border-radius:20px;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+.modal-content select{
+    margin:10px;
+    padding:8px;
+    width:80%;
+}
+/* STRUK MODAL */
+#receiptModal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.6);
+    z-index:99999;
+}
+
+.receipt-box{
+    background:#fff;
+    width:420px;
+    max-height:80vh;
+    overflow:auto;
+    padding:25px;
+    border-radius:20px;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.receipt-header{
+    text-align:center;
+    border-bottom:1px dashed #ccc;
+    padding-bottom:10px;
+    margin-bottom:15px;
+}
+
+.receipt-header h2{
+    font-family:'Cinzel',serif;
+    margin:0;
+    font-size:28px;
+    color:#3e2723;
+}
+
+.receipt-item{
+    display:flex;
+    justify-content:space-between;
+    margin:8px 0;
+    font-size:14px;
+}
+
+.receipt-total{
+    border-top:1px dashed #ccc;
+    margin-top:15px;
+    padding-top:10px;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.receipt-footer{
+    text-align:center;
+    margin-top:15px;
+    font-size:12px;
+    color:#777;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Moonbrew Café ☾</h1>
+    <nav>
+        <a href="#menu">Menu</a>
+        <a href="#cart">🛒 Cart</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Moonlight in Every Cup</h1>
+        <p>Rasakan cita rasa kopi terbaik dengan proses pemesanan yang mudah dan cepat</p>
+        <a href="#menu" class="btn">Pesan Sekarang</a>
+    </div>
+</section>
+
+<section id="menu">
+<h2>Our Menu</h2>
+<div class="menu-grid">
+
+<!-- Coffee -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80">
+<h3>Espresso</h3>
+<small>☕ Coffee</small>
+<p>Espresso klasik dengan cita rasa kuat.</p>
+<p class="price">Rp 20.000</p>
+<button class="btn" onclick="openModal('Espresso',20000,this,'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80','☕ Coffee')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80">
+<h3>Cappuccino</h3>
+<small>☕ Coffee</small>
+<p>Espresso, susu, dan foam lembut.</p>
+<p class="price">Rp 28.000</p>
+<button class="btn" onclick="openModal('Cappuccino',28000,this,'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80','☕ Coffee')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80">
+<h3>Latte</h3>
+<small>☕ Coffee</small>
+<p>Kopi susu lembut.</p>
+<p class="price">Rp 25.000</p>
+<button class="btn" onclick="openModal('Latte',25000,this,'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80','☕ Coffee')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80">
+<h3>Mocha</h3>
+<small>☕ Coffee</small>
+<p>Kopi dan cokelat manis.</p>
+<p class="price">Rp 30.000</p>
+<button class="btn" onclick="openModal('Mocha',30000,this,'https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80','☕ Coffee')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1459755486867-b55449bb39ff?auto=format&fit=crop&w=600&q=80">
+<h3>Caramel Macchiato</h3>
+<small>☕ Coffee</small>
+<p>Espresso creamy karamel.</p>
+<p class="price">Rp 32.000</p>
+<button class="btn" onclick="openModal('Caramel Macchiato',32000,this,'https://images.unsplash.com/photo-1459755486867-b55449bb39ff?auto=format&fit=crop&w=600&q=80','☕ Coffee')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600&q=80">
+<h3>Americano</h3>
+<small>☕ Coffee</small>
+<p>Espresso dengan air panas.</p>
+<p class="price">Rp 22.000</p>
+<button class="btn" onclick="openModal('Americano',22000,this,'https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600&q=80','☕ Coffee')">Tambah</button>
+</div>
+
+<!-- Non Coffee -->
+<div class="card">
+<img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80">
+<h3>Matcha Latte</h3>
+<small>🥤 Non-Coffee</small>
+<p>Matcha premium creamy.</p>
+<p class="price">Rp 29.000</p>
+<button class="btn" onclick="openModal('Matcha Latte',29000,this,'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80','🥤 Non-Coffee')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80">
+<h3>Chocolate</h3>
+<small>🥤 Non-Coffee</small>
+<p>Cokelat hangat manis.</p>
+<p class="price">Rp 27.000</p>
+<button class="btn" onclick="openModal('Chocolate',27000,this,'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80','🥤 Non-Coffee')">Tambah</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80">
+<h3>Lemon Tea</h3>
+<small>🥤 Non-Coffee</small>
+<p>Teh segar lemon asli.</p>
+<p class="price">Rp 18.000</p>
+<button class="btn" onclick="openModal('Lemon Tea',18000,this,'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80','🥤 Non-Coffee')">Tambah</button>
+</div>
+
+</div>
+</section>
+
+<section id="cart">
+<h2>Your Order☾</h2>
+<div class="cart-box">
+<ul id="cartItems"></ul>
+<h3>Total: Rp <span id="total">0</span></h3>
+<select id="paymentMethod">
+<option>Cash</option>
+<option>Debit</option>
+<option>E-Wallet</option>
+<option>QRIS</option>
+</select>
+<br><br>
+<button class="btn" onclick="checkout()">Checkout</button>
+</div>
+</section>
+
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <h2 id="modalTitle"></h2>
+
+        <select id="modalSize">
+            <option>Small</option>
+            <option>Medium</option>
+            <option>Large</option>
+        </select>
+
+        <select id="modalTemp">
+            <option>Hot</option>
+            <option>Ice</option>
+        </select>
+
+        <br><br>
+
+        <button class="btn" onclick="confirmAdd()">Tambah</button>
+        <button class="btn" onclick="closeModal()" style="background:red;">Batal</button>
+    </div>
+</div>
+
+<!-- ✅ STRUK MODAL (HARUS DI LUAR orderModal) -->
+<div id="receiptModal">
+    <div class="receipt-box">
+
+        <div class="receipt-header">
+            <h2>Moonbrew Café</h2>
+            <p>☾ Struk Pembayaran ☾</p>
+            <small id="receiptDate"></small>
+        </div>
+
+        <div id="receiptItems"></div>
+
+        <div class="receipt-total">
+            Total: Rp <span id="receiptTotal">0</span>
+        </div>
+
+        <p>Metode: <b id="receiptPayment"></b></p>
+
+        <div class="receipt-footer">
+            Terima kasih sudah memesan ☕✨
+        </div>
+
+        <br>
+        <button class="btn" onclick="closeReceipt()">Tutup</button>
+    </div>
+</div>
+
+<script>
+let total=0, cart=[], selectedItem=null;
+function openModal(name, price, btn, img, category){
+selectedItem={name,price,btn,img,category};
+document.getElementById("modalTitle").innerText=name;
+document.getElementById("orderModal").style.display="block";
+}
+function closeModal(){document.getElementById("orderModal").style.display="none";}
+function confirmAdd(){
+let size=document.getElementById("modalSize").value;
+let temp=document.getElementById("modalTemp").value;
+cart.push({...selectedItem,size,temp});
+total+=selectedItem.price;
+renderCart();
+flyToCart(selectedItem.btn);
+closeModal();
+}
+function renderCart(){
+let cartItems=document.getElementById('cartItems');
+cartItems.innerHTML='';
+cart.forEach((item,index)=>{
+cartItems.innerHTML+=`
+<li>
+<div style="display:flex;align-items:center;gap:15px;">
+<img src="${item.img}" style="width:80px;height:80px;object-fit:cover;border-radius:12px;">
+<div>
+<h4>${item.name}</h4>
+<small>${item.category} | ${item.size} | ${item.temp}</small>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:10px;">
+<span>Rp ${item.price.toLocaleString('id-ID')}</span>
+<button onclick="removeItem(${index})" style="background:red;color:#fff;border:none;padding:8px;border-radius:8px;">X</button>
+</div>
+</li>`;
+});
+document.getElementById('total').innerText=total.toLocaleString('id-ID');
+}
+function removeItem(index){
+total-=cart[index].price;
+cart.splice(index,1);
+renderCart();
+}
+function flyToCart(btn){
+let img=btn.parentElement.querySelector("img");
+let cartIcon=document.querySelector('a[href="#cart"]');
+let imgRect=img.getBoundingClientRect();
+let cartRect=cartIcon.getBoundingClientRect();
+let clone=img.cloneNode(true);
+clone.style.cssText=`position:fixed;left:${imgRect.left}px;top:${imgRect.top}px;width:100px;height:100px;border-radius:50%;z-index:9999;transition:all 1s ease-in-out;`;
+document.body.appendChild(clone);
+setTimeout(()=>{
+clone.style.left=cartRect.left+"px";
+clone.style.top=cartRect.top+"px";
+clone.style.width="20px";
+clone.style.height="20px";
+clone.style.opacity="0.5";
+},10);
+setTimeout(()=>clone.remove(),1000);
+}
+function checkout(){
+if(cart.length === 0){
+alert("Keranjang masih kosong!");
+return;
+}
+
+let payment=document.getElementById("paymentMethod").value;
+
+// SIMPAN DATA SEBELUM DI-RESET
+let snapshotCart=[...cart];
+let snapshotTotal=total;
+
+// isi tanggal
+document.getElementById("receiptDate").innerText=
+new Date().toLocaleString('id-ID');
+
+// isi item struk
+let receiptItems=document.getElementById("receiptItems");
+receiptItems.innerHTML="";
+
+snapshotCart.forEach(item=>{
+receiptItems.innerHTML+=`
+<div class="receipt-item">
+<span>${item.name} (${item.size}, ${item.temp})</span>
+<span>Rp ${item.price.toLocaleString('id-ID')}</span>
+</div>`;
+});
+
+document.getElementById("receiptTotal").innerText=
+snapshotTotal.toLocaleString('id-ID');
+
+document.getElementById("receiptPayment").innerText=payment;
+
+// RESET CART SETELAH STRUK SIAP
+cart=[];
+total=0;
+renderCart();
+
+// FORCE SHOW MODAL (biar gak delay / ketahan browser)
+setTimeout(()=>{
+document.getElementById("receiptModal").style.display="block";
+},50);
+}
+function closeReceipt(){
+document.getElementById("receiptModal").style.display="none";
+}
+</script>
+
+</body>
+</html>
